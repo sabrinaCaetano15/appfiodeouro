@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Fio de Ouro - Campo</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="manifest" href="./manifest.json">
+</head>
+<body>
+
+  <!-- Cabeçalho Mobile -->
+  <header class="app-header">
+    <h1>Fio de Ouro</h1>
+    <span class="status-badge online" id="connection-status">Online</span>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main class="app-content">
+    
+    <!-- TELA 1: LISTA DE OCORRÊNCIAS -->
+    <section id="view-list" class="view active">
+      <div class="section-title">
+        <h2>Chamados Técnicos</h2>
+      </div>
+      
+      <!-- Onde os cards padrão e os novos inseridos vão aparecer -->
+      <div class="cards-container" id="lista-chamados">
+        
+        <div class="card urgent">
+          <div class="card-header">
+            <h3>Máquina de Tear #04</h3>
+            <span class="badge">Urgente</span>
+          </div>
+          <p class="card-desc">Rompimento excessivo de fios de bobina na fiação principal.</p>
+          <div class="card-footer">
+            <span>Setor: Tecelagem A</span>
+            <button class="btn-action" onclick="executarAtendimento(this)">Atender</button>
+          </div>
+        </div>
+
+        <div class="card normal">
+          <div class="card-header">
+            <h3>Compressor Industrial</h3>
+            <span class="badge">Normal</span>
+          </div>
+          <p class="card-desc">Manutenção preventiva e troca de filtros de ar agendada.</p>
+          <div class="card-footer">
+            <span>Setor: Utilidades</span>
+            <button class="btn-action" onclick="executarAtendimento(this)">Atender</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TELA 2: FORMULÁRIO DE REGISTRO -->
+    <section id="view-new" class="view">
+      <div class="section-title">
+        <h2>Registrar Ocorrência</h2>
+      </div>
+      
+      <form class="mobile-form" id="cadastro-form">
+        <div class="form-group">
+          <label for="equipamento">Equipamento / Máquina</label>
+          <select id="equipamento" required>
+            <option value="">Selecione...</option>
+            <option value="Tear Circular 02 (Tecelagem)">Tear Circular 02</option>
+            <option value="Bobinadeira X10 (Fiação)">Bobinadeira X10</option>
+            <option value="Motor Balão (Acabamento)">Motor Balão</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="gravidade-normal">Nível de Gravidade</label>
+          <div class="radio-group">
+            <label class="radio-tile">
+              <input type="radio" name="gravidade" id="gravidade-normal" value="Normal" checked> Normal
+            </label>
+            <label class="radio-tile">
+              <input type="radio" name="gravidade" id="gravidade-urgente" value="Urgente"> Urgente
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="descricao">Descrição do Problema</label>
+          <textarea id="descricao" rows="4" 
+                    placeholder="Descreva o que está acontecendo no maquinário..." 
+                    autocorrect="off" 
+                    autocapitalize="sentences" 
+                    spellcheck="false" 
+                    required></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit" id="btn-enviar-form">Salvar Ocorrência</button>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- Barra de Navegação Inferior Fixa -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" onclick="switchView('view-list', this)">
+      <span class="nav-icon">📋</span>
+      <span class="nav-label">Chamados</span>
+    </button>
+    <button class="nav-item" onclick="switchView('view-new', this)">
+      <span class="nav-icon">➕</span>
+      <span class="nav-label">Novo</span>
+    </button>
+  </nav>
+
+  <script src="./app.js"></script>
+</body>
+</html>
